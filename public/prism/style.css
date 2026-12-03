@@ -121,15 +121,18 @@ h2 { font-size: clamp(2.15rem,3.45vw,3.2rem); font-weight: 700; line-height: 1.0
 .method-notes h3, .result-panel h3 { font-size: clamp(1.2rem,1.65vw,1.55rem); letter-spacing: -.035em; font-weight: 670; line-height: 1.18; }
 .method-notes p, .result-panel p, .cite-section p { margin-top: .55rem; color: var(--muted); }
 .results-band { background: #f1f0f6; border-block: 1px solid #e4e1ed; }
-.results-grid { display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); gap: 1.2rem; align-items: stretch; }
+.results-grid { display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); gap: 1.2rem; align-items: start; }
 .result-panel { min-width: 0; border: 1px solid #dbdbe2; background: #fff; border-radius: .75rem; padding: clamp(1rem,2vw,1.7rem); }
 .result-panel p { margin-bottom: 1.1rem; }
+.result-panel .table-note { margin: .75rem 0 0; font-size: .85rem; }
+.table-note a { color: var(--green); text-decoration: underline; text-underline-offset: .18em; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .92rem; line-height: 1.35; }
 caption { text-align: left; padding-block: .45rem .7rem; color: var(--muted); font-size: .85rem; font-weight: 600; }
 th, td { padding: .67rem .37rem; text-align: right; border-bottom: 1px solid var(--line); }
 th:first-child { text-align: left; }
 thead th { font-size: .83rem; color: var(--muted); font-weight: 650; vertical-align: bottom; }
 tbody th { font-weight: 500; }
+.control-table th, .control-table td { padding-block: .43rem; }
 .control-table .ours, tfoot { background: #eaf3eb; color: var(--green); }
 .control-table .ours th, tfoot th { font-weight: 700; }
 .table-wrap { overflow-x: auto; }
