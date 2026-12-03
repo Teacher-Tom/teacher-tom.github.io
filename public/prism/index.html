@@ -108,34 +108,108 @@
     </section>
     <section id="results" class="results-band" aria-labelledby="results-heading">
       <div class="wrap"><header class="section-intro"><div class="section-kicker"><i></i>Results</div><h2 id="results-heading">Game control and memory retention</h2></header>
-        <div class="results-grid">
-          <section class="result-panel">
-            <h3>Closed-loop control</h3><p>PRISM gains 6.5 percentage points on MCU All and 9.5 on the longer MineDojo tasks over the four-frame SFT baseline.</p>
-            <table class="control-table">
-              <caption>Task success rate (%)</caption>
-              <thead>
-                <tr><th scope="col">Policy</th><th scope="col">MCU All</th><th scope="col">MineDojo-300</th></tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">VPT</th><td>3.5</td><td>—</td></tr>
-                <tr><th scope="row">STEVE-1</th><td>5.0</td><td>—</td></tr>
-                <tr><th scope="row">ROCKET-1</th><td>15.6</td><td>—</td></tr>
-                <tr><th scope="row">JARVIS-VLA</th><td>24.5</td><td>6.71</td></tr>
-                <tr><th scope="row">OpenHA</th><td>31.5</td><td>—</td></tr>
-                <tr><th scope="row">Game-TARS</th><td>42.5</td><td>—</td></tr>
-                <tr><th scope="row">3A-VLA</th><td>35.5</td><td>—</td></tr>
-                <tr><th scope="row">GameWAM</th><td>46.6</td><td>12.63</td></tr>
-                <tr><th scope="row">GPT-5.6 Sol</th><td>29.3</td><td>18.6</td></tr>
-                <tr><th scope="row">DeepSeek-V4.1-Flash</th><td>27.2</td><td>14.8</td></tr>
-                <tr><th scope="row">Qwen3.8-27B</th><td>15.4</td><td>7.1</td></tr>
-                <tr><th scope="row">Qwen3.5-4B-SFT</th><td>52.5</td><td>35.0</td></tr>
-                <tr class="ours"><th scope="row">PRISM</th><td><strong>59.0</strong></td><td><strong>44.5</strong></td></tr>
-              </tbody>
-            </table>
-            <p class="table-note">— indicates unavailable results. <a href="https://arxiv.org/html/2612.01586v1#S4.T1">See Table 1 for task breakdowns and latency.</a></p>
+        <div class="results-stack">
+          <section class="result-panel" aria-labelledby="closed-loop-heading">
+            <h3 id="closed-loop-heading">Closed-loop control</h3>
+            <div class="benchmark-tabs" aria-label="Closed-loop benchmarks" hidden>
+              <button id="benchmark-tab-minecraft" data-panel="results-minecraft" type="button">Minecraft</button>
+              <button id="benchmark-tab-fps" data-panel="results-fps" type="button">Peacekeeper Elite &amp; CS:GO</button>
+              <button id="benchmark-tab-vizdoom" data-panel="results-vizdoom" type="button">ViZDoom-10</button>
+            </div>
+            <section class="benchmark-panel" id="results-minecraft">
+              <h4>Minecraft</h4>
+              <p>PRISM gains 6.5 percentage points on MCU All and 9.5 on the longer MineDojo tasks over the four-frame SFT baseline.</p>
+              <table class="control-table">
+                <caption>Task success rate (%)</caption>
+                <thead>
+                  <tr><th scope="col">Policy</th><th scope="col">MCU All</th><th scope="col">MineDojo-300</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">VPT</th><td>3.5</td><td>—</td></tr>
+                  <tr><th scope="row">STEVE-1</th><td>5.0</td><td>—</td></tr>
+                  <tr><th scope="row">ROCKET-1</th><td>15.6</td><td>—</td></tr>
+                  <tr><th scope="row">JARVIS-VLA</th><td>24.5</td><td>6.71</td></tr>
+                  <tr><th scope="row">OpenHA</th><td>31.5</td><td>—</td></tr>
+                  <tr><th scope="row">Game-TARS</th><td>42.5</td><td>—</td></tr>
+                  <tr><th scope="row">3A-VLA</th><td>35.5</td><td>—</td></tr>
+                  <tr><th scope="row">GameWAM</th><td>46.6</td><td>12.63</td></tr>
+                  <tr><th scope="row">GPT-5.6 Sol</th><td>29.3</td><td>18.6</td></tr>
+                  <tr><th scope="row">DeepSeek-V4.1-Flash</th><td>27.2</td><td>14.8</td></tr>
+                  <tr><th scope="row">Qwen3.8-27B</th><td>15.4</td><td>7.1</td></tr>
+                  <tr><th scope="row">Qwen3.5-4B-SFT</th><td>52.5</td><td>35.0</td></tr>
+                  <tr class="ours"><th scope="row">PRISM</th><td><strong>59.0</strong></td><td><strong>44.5</strong></td></tr>
+                </tbody>
+              </table>
+              <p class="table-note">— indicates unavailable results. <a href="https://arxiv.org/html/2612.01586v1#S4.T1">See Table 1 for task breakdowns and latency.</a></p>
+            </section>
+            <section class="benchmark-panel" id="results-fps">
+              <h4>Peacekeeper Elite and CS:GO</h4>
+              <p class="table-scroll-hint">Scroll across the table to see all tasks.</p>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Peacekeeper Elite and CS:GO scores">
+                <table class="control-table fps-table">
+                  <caption>Task success rate (%) by game and task</caption>
+                  <colgroup span="1"></colgroup><colgroup span="5"></colgroup><colgroup span="5"></colgroup>
+                  <thead>
+                    <tr>
+                      <th class="policy-heading" scope="col" rowspan="3">Policy</th>
+                      <th class="game-group peace-group" scope="colgroup" colspan="5">Peacekeeper Elite</th>
+                      <th class="game-group cs-group" scope="colgroup" colspan="5">CS:GO</th>
+                    </tr>
+                    <tr>
+                      <th class="task-group" colspan="2">Short horizon</th>
+                      <th class="task-group" colspan="3">Long-horizon navigation</th>
+                      <th class="task-group game-divider" colspan="2">Short horizon</th>
+                      <th class="task-group" colspan="3">Long-horizon navigation</th>
+                    </tr>
+                    <tr>
+                      <th scope="col">Combat</th><th scope="col">Interaction</th><th scope="col">Easy</th><th scope="col">Medium</th><th scope="col">Hard</th>
+                      <th class="game-divider" scope="col">Combat</th><th scope="col">Interaction</th><th scope="col">Easy</th><th scope="col">Medium</th><th scope="col">Hard</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">GPT-5.6 Sol</th><td>44.0</td><td>64.0</td><td>50.0</td><td>40.0</td><td>15.0</td><td>33.3</td><td>46.7</td><td>36.7</td><td>13.3</td><td>6.7</td></tr>
+                    <tr><th scope="row">DeepSeek-V4.1-Flash</th><td>20.0</td><td>24.0</td><td>13.3</td><td>15.0</td><td>10.0</td><td>20.0</td><td>30.0</td><td>23.3</td><td>6.7</td><td>3.3</td></tr>
+                    <tr><th scope="row">Qwen3.8-27B</th><td>16.0</td><td>32.0</td><td>20.0</td><td>10.0</td><td>10.0</td><td>23.3</td><td>16.7</td><td>10.0</td><td>3.3</td><td>0.0</td></tr>
+                    <tr><th scope="row">3A-VLA</th><td>68.0</td><td>64.0</td><td>40.0</td><td>40.0</td><td>25.0</td><td>60.0</td><td>53.3</td><td>43.3</td><td>23.3</td><td>6.7</td></tr>
+                    <tr><th scope="row">Qwen3.5-4B-SFT</th><td>72.0</td><td>68.0</td><td>43.3</td><td>30.0</td><td>20.0</td><td>71.6</td><td>53.3</td><td>40.0</td><td>26.7</td><td>10.0</td></tr>
+                    <tr class="ours"><th scope="row">PRISM</th><td><strong>76.0</strong></td><td><strong>80.0</strong></td><td><strong>60.0</strong></td><td><strong>55.0</strong></td><td><strong>35.0</strong></td><td><strong>73.3</strong></td><td><strong>56.7</strong></td><td><strong>53.3</strong></td><td><strong>36.7</strong></td><td><strong>20.0</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="table-note">Navigation difficulty increases with the number of subtasks. <a href="https://arxiv.org/html/2612.01586v1#S4.T2">View Table 2 in the paper.</a></p>
+            </section>
+            <section class="benchmark-panel" id="results-vizdoom">
+              <h4>ViZDoom-10</h4>
+              <p class="table-scroll-hint">Scroll across the table to see all scores.</p>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="ViZDoom-10 scores">
+                <table class="control-table vizdoom-table">
+                  <caption>Mean scaled return over 50 trials per map (higher is better)</caption>
+                  <thead>
+                    <tr>
+                      <th class="policy-heading" scope="col">Policy</th><th scope="col">Precision shooting</th><th scope="col">Goal navigation</th>
+                      <th scope="col">Mobile combat</th><th scope="col">Survival</th><th scope="col">Overall</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">JARVIS-VLA</th><td>−0.6270</td><td>−0.1459</td><td>0.1340</td><td>0.1565</td><td>−0.1458</td></tr>
+                    <tr><th scope="row">NitroGen</th><td>−0.3877</td><td>−0.0732</td><td>0.0740</td><td>0.1471</td><td>−0.0793</td></tr>
+                    <tr><th scope="row">Open-P2P-1.2B</th><td>−0.5385</td><td>−0.0174</td><td>0.6493</td><td>0.1525</td><td>0.0602</td></tr>
+                    <tr><th scope="row">GameWAM</th><td>0.1175</td><td>−0.1285</td><td><strong>1.1860</strong></td><td>0.1424</td><td>0.3938</td></tr>
+                    <tr><th scope="row">GPT-5.6 Sol</th><td>0.7967</td><td>0.2381</td><td>0.1533</td><td>0.5882</td><td>0.4503</td></tr>
+                    <tr><th scope="row">DeepSeek-V4.1-Flash</th><td>0.6310</td><td>0.1237</td><td>0.1867</td><td>0.5059</td><td>0.3712</td></tr>
+                    <tr><th scope="row">Qwen3.8-27B</th><td>0.4660</td><td>−0.0206</td><td>0.5133</td><td>0.5415</td><td>0.3980</td></tr>
+                    <tr class="ours"><th scope="row">PRISM</th><td><strong>1.0337</strong></td><td><strong>0.4547</strong></td><td>0.5567</td><td><strong>0.6132</strong></td><td><strong>0.6907</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="table-note">ViZDoom-10 evaluates out-of-domain transfer. <a href="https://arxiv.org/html/2612.01586v1#S4.T3">View Table 3 in the paper.</a></p>
+            </section>
           </section>
-          <section class="result-panel">
-            <h3>Memory question answering</h3><p>Full history retains more scene detail. PRISM leads on task progress and task-related facts with 16 history tokens.</p>
+          <section class="result-panel memory-results" aria-labelledby="memory-results-heading">
+            <header>
+              <h3 id="memory-results-heading">Memory question answering</h3>
+              <p>Full history retains more scene detail. PRISM leads on task progress and task-related facts with 16 history tokens.</p>
+            </header>
             <div class="table-wrap" tabindex="0" role="region" aria-label="Memory QA results">
               <table class="qa-table"><caption>Accuracy (%) on 500 gameplay questions</caption>
                 <thead><tr><th scope="col">Question type</th><th scope="col">Full history</th><th scope="col">Keyframes</th><th scope="col">Text summary</th><th scope="col">PRISM</th></tr></thead>

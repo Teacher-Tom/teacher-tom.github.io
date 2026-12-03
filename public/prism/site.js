@@ -1,7 +1,6 @@
 "use strict";
 
-function initTrace() {
-  const tabs = document.querySelector(".trace-tabs");
+function initTabs(tabs, panelId, initialTabId) {
   const buttons = [...tabs.querySelectorAll("button")];
   function select(button) {
     for (const item of buttons) {
@@ -13,7 +12,7 @@ function initTrace() {
   }
   tabs.setAttribute("role", "tablist");
   for (const button of buttons) {
-    const panel = document.getElementById("probe-" + button.dataset.probe);
+    const panel = document.getElementById(panelId(button));
     button.setAttribute("role", "tab");
     button.setAttribute("aria-controls", panel.id);
     panel.setAttribute("role", "tabpanel");
@@ -36,7 +35,7 @@ function initTrace() {
     select(next);
     next.focus();
   });
-  select(document.getElementById("tab-40"));
+  select(initialTabId ? document.getElementById(initialTabId) : buttons[0]);
   tabs.hidden = false;
 }
 
@@ -110,6 +109,7 @@ function initCitation() {
   button.hidden = false;
 }
 
-initTrace();
+initTabs(document.querySelector(".trace-tabs"), button => "probe-" + button.dataset.probe, "tab-40");
+initTabs(document.querySelector(".benchmark-tabs"), button => button.dataset.panel);
 initFilm();
 initCitation();
