@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { homeUrl, siteUrl } from "./site";
+import { homeUrl, lastUpdated, siteUrl } from "./site";
 
 const interests = [
   { number: "01", title: "Embodied AI & Visual Reasoning", text: "Multimodal agents that perceive, reason, remember, and act in complex embodied environments." },
@@ -18,6 +18,7 @@ const awards = [
 ];
 
 type Publication = {
+  id?: string;
   title: string;
   authors: string[];
   venue: string;
@@ -28,6 +29,15 @@ type Publication = {
 };
 
 const publications: Publication[] = [
+  {
+    id: "groundingvln",
+    title: "GroundingVLN: Reasoning and Acting with Grounding for Vision-Language Navigation",
+    authors: ["Kailing Li", "Yu Han", "Tianwen Qian", "Yuqian Fu", "Jingyu Gong", "Jiangming Shi", "Xiaoling Wang"],
+    venue: "ICLR 2027 · Accepted",
+    role: "First Author",
+    description: "Uses visual grounding to connect navigation reasoning with execution. The model anchors evidence to image locations and predicts a pixel goal for a geometric planner.",
+    links: [{ label: "arXiv", href: "https://arxiv.org/abs/2609.18581" }],
+  },
   {
     title: "CLiViS: Unleashing Cognitive Map through Linguistic-Visual Synergy for Embodied Visual Reasoning",
     authors: ["Kailing Li", "Qi'ao Xu", "Tianwen Qian", "Yuqian Fu", "Yang Jiao", "Xiaoling Wang"],
@@ -52,14 +62,6 @@ const publications: Publication[] = [
       { label: "arXiv", href: "https://arxiv.org/abs/2606.00095" },
       { label: "Code", href: "https://github.com/Teacher-Tom/HSGM_public" },
     ],
-  },
-  {
-    title: "GroundingVLN: Reasoning and Acting with Grounding for Vision-Language Navigation",
-    authors: ["Kailing Li", "Yu Han", "Tianwen Qian", "Yuqian Fu", "Jingyu Gong", "Jiangming Shi", "Xiaoling Wang"],
-    venue: "Preprint · 2026",
-    role: "First Author",
-    description: "Uses visual grounding to connect navigation reasoning with execution. The model anchors evidence to image locations and predicts a pixel goal for a geometric planner.",
-    links: [{ label: "arXiv", href: "https://arxiv.org/abs/2609.18581" }],
   },
   {
     title: "3SPO: State-Score-Supervised Policy Optimization for LLM Agents",
@@ -89,7 +91,7 @@ const publications: Publication[] = [
   },
 ];
 
-const navItems = [["Biography", "#biography"], ["Publications", "#publications"], ["Internships", "#internship"], ["Awards", "#awards"]];
+const navItems = [["Biography", "#biography"], ["News", "#news"], ["Publications", "#publications"], ["Internships", "#internship"], ["Awards", "#awards"]];
 const profileStructuredData = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
@@ -98,7 +100,7 @@ const profileStructuredData = {
   name: "李锴凌 (Kailing Li) | Academic Homepage",
   description: "Academic profile of Kailing Li, an embodied AI researcher at East China Normal University.",
   dateCreated: "2026-08-24",
-  dateModified: "2026-11-20",
+  dateModified: lastUpdated,
   mainEntity: {
     "@type": "Person",
     "@id": `${homeUrl}#person`,
@@ -171,7 +173,7 @@ export default function Home() {
             </header>
             <div className="biography-copy">
               <p>I am an M.Eng. candidate in Computer Science and Technology at <strong>East China Normal University</strong>, where I work in the ICALK Lab under the supervision of Prof. Xiaoling Wang. I expect to graduate in July 2027. I earned my B.Eng. in Software Engineering from <strong>Hohai University</strong> in 2024.</p>
-              <p>My research focuses on embodied AI, including vision-language navigation, game vision-language-action models, and egocentric video understanding. I published <strong>two first-author papers at CVPR 2026</strong> and have conducted research at Tencent IEG and Bosch Corporate Research.</p>
+              <p>My research focuses on embodied AI, including vision-language navigation, game vision-language-action models, and egocentric video understanding. I have conducted research at Tencent IEG and Bosch Corporate Research. I am the first author of <strong>two papers published at CVPR 2026</strong> and <strong>one accepted to ICLR 2027</strong>.</p>
             </div>
             <div className="compact-interests" id="research">
               <span>Research Interests</span>
@@ -179,15 +181,28 @@ export default function Home() {
             </div>
           </section>
 
+          <section className="content-card news-card" id="news">
+            <header className="section-title">
+              <h2>News</h2>
+              <span className="section-number">02</span>
+            </header>
+            <ul className="news-list">
+              <li>
+                <time dateTime="2026-12">Dec 2026</time>
+                <p><a href="#groundingvln">GroundingVLN</a> has been accepted to <strong>ICLR 2027</strong>.</p>
+              </li>
+            </ul>
+          </section>
+
           <section className="content-card publications-card" id="publications">
             <header className="section-title section-title-row">
               <h2>Publications</h2>
-              <div className="section-title-aside"><a href="https://scholar.google.com/citations?user=LuCZXUwAAAAJ" target="_blank" rel="noreferrer">Google Scholar</a><span className="section-number">02</span></div>
+              <div className="section-title-aside"><a href="https://scholar.google.com/citations?user=LuCZXUwAAAAJ" target="_blank" rel="noreferrer">Google Scholar</a><span className="section-number">03</span></div>
             </header>
 
             <div className="paper-list">
               {publications.map((paper) => (
-                <article key={paper.title} className={paper.image ? "paper-entry" : "paper-entry paper-entry--text"}>
+                <article id={paper.id} key={paper.title} className={paper.image ? "paper-entry" : "paper-entry paper-entry--text"}>
                   {paper.image && (
                     <figure className="paper-visual"><img src={paper.image.src} alt={paper.image.alt} /></figure>
                   )}
@@ -219,7 +234,7 @@ export default function Home() {
           <section className="content-card" id="internship">
             <header className="section-title">
               <h2>Research Internships</h2>
-              <span className="section-number">03</span>
+              <span className="section-number">04</span>
             </header>
             <div className="experience-list">
               <article>
@@ -250,13 +265,13 @@ export default function Home() {
           <section className="content-card" id="awards">
             <header className="section-title">
               <div><span>Recognition</span><h2>Honors &amp; Awards</h2></div>
-              <span className="section-number">04</span>
+              <span className="section-number">05</span>
             </header>
             <div className="award-list">{awards.map(([year, title]) => <article key={year + title}><time>{year}</time><p>{title}</p></article>)}</div>
           </section>
 
           <footer className="page-footer">
-            <p>Last updated in <time dateTime="2026-11-20">November 2026</time>.</p>
+            <p>Last updated in <time dateTime={lastUpdated}>{new Date(lastUpdated).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })}</time>.</p>
           </footer>
         </main>
       </div>
