@@ -36,6 +36,7 @@ const publications: Publication[] = [
     venue: "ICLR 2027 · Accepted",
     role: "First Author",
     description: "Uses visual grounding to connect navigation reasoning with execution. The model anchors evidence to image locations and predicts a pixel goal for a geometric planner.",
+    image: { src: "/groundingvln-overview.webp", alt: "GroundingVLN predicts pixel goals from visual evidence and learns from grounded demonstrations and execution feedback." },
     links: [{ label: "arXiv", href: "https://arxiv.org/abs/2609.18581" }],
   },
   {
@@ -69,6 +70,7 @@ const publications: Publication[] = [
     venue: "Preprint · 2026",
     role: "Co-first Author",
     description: "Uses dynamic state scores derived from past task success to assign step-level rewards, allocate more rollouts to states where the policy can improve, and update the policy during an episode.",
+    image: { src: "/3spo-overview.webp", alt: "3SPO uses state histories to guide adaptive rollouts, step-level rewards, and policy updates." },
     links: [
       { label: "arXiv", href: "https://arxiv.org/abs/2606.09961" },
       { label: "Code", href: "https://github.com/genalyu/3SPO" },
@@ -80,6 +82,7 @@ const publications: Publication[] = [
     venue: "Preprint · 2026",
     role: "Co-first Author",
     description: "A multi-game dataset that aligns task instructions, ordered subgoals, and local skills with gameplay frames and keyboard and mouse inputs to support skill composition.",
+    image: { src: "/aceaction-5m-overview.webp", alt: "AceAction-5M spans 41 games and connects a task instruction to a subgoal and keyboard and mouse actions." },
     links: [{ label: "arXiv", href: "https://arxiv.org/abs/2611.04241" }],
   },
   {
@@ -87,6 +90,7 @@ const publications: Publication[] = [
     authors: ["Qi'ao Xu", "Tianwen Qian", "Yuqian Fu", "Kailing Li", "Yang Jiao", "Jiacheng Zhang", "Xiaoling Wang", "Liang He"],
     venue: "Preprint · 2025",
     description: "A benchmark for identifying and localizing all objects needed to complete a task in egocentric video, including objects implied by context.",
+    image: { src: "/tog-bench-overview.webp", alt: "ToG-Bench compares object and task grounding. Turning on the water at a sink requires locating both the sink and the faucet." },
     links: [{ label: "arXiv", href: "https://arxiv.org/abs/2512.03666" }],
   },
 ];
@@ -204,7 +208,9 @@ export default function Home() {
               {publications.map((paper) => (
                 <article id={paper.id} key={paper.title} className={paper.image ? "paper-entry" : "paper-entry paper-entry--text"}>
                   {paper.image && (
-                    <figure className="paper-visual"><img src={paper.image.src} alt={paper.image.alt} /></figure>
+                    <a className="paper-visual" href={paper.image.src} target="_blank" rel="noreferrer" title="Open full-size figure in a new tab">
+                      <img src={paper.image.src} alt={paper.image.alt} loading="lazy" decoding="async" />
+                    </a>
                   )}
                   <div className="paper-copy">
                     <div className="paper-badges">

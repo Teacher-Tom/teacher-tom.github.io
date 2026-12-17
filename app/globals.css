@@ -20,6 +20,8 @@ main{min-width:0}.content-card{margin-bottom:22px;padding:34px 38px;border:1px s
 @media print{.topbar,.profile-links,.paper-links{display:none}.academic-layout{display:block;width:100%;margin:0}.profile-card{position:static;box-shadow:none}.content-card{break-inside:avoid;box-shadow:none}.paper-entry{break-inside:avoid}body{background:#fff}}
 main,.paper-copy,.experience-copy{min-width:0}.paper-copy h3,.biography-copy p,.experience-copy p{overflow-wrap:anywhere}
 .paper-entry--text{grid-template-columns:minmax(0,1fr)}
+.paper-visual{align-self:center;padding:4px;cursor:zoom-in}
+.paper-visual:hover,.paper-visual:focus-visible{border-color:var(--blue)}
 .news-card .section-title{margin-bottom:18px}
 .news-list{margin:0;padding:0;list-style:none}
 .news-list li{display:grid;grid-template-columns:94px 1fr;align-items:baseline;gap:12px}
