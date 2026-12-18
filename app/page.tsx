@@ -28,6 +28,8 @@ type Publication = {
   links: { label: string; href: string }[];
 };
 
+const groundingVlnUrl = "https://teacher-tom.github.io/GroundingVLN/";
+
 const publications: Publication[] = [
   {
     id: "groundingvln",
@@ -37,7 +39,11 @@ const publications: Publication[] = [
     role: "First Author",
     description: "Uses visual grounding to connect navigation reasoning with execution. The model anchors evidence to image locations and predicts a pixel goal for a geometric planner.",
     image: { src: "/groundingvln-overview.webp", alt: "GroundingVLN predicts pixel goals from visual evidence and learns from grounded demonstrations and execution feedback." },
-    links: [{ label: "arXiv", href: "https://arxiv.org/abs/2609.18581" }],
+    links: [
+      { label: "Project Page", href: groundingVlnUrl },
+      { label: "arXiv", href: "https://arxiv.org/abs/2609.18581" },
+      { label: "Code (Coming soon)", href: "https://github.com/Teacher-Tom/GroundingVLN" },
+    ],
   },
   {
     title: "CLiViS: Unleashing Cognitive Map through Linguistic-Visual Synergy for Embodied Visual Reasoning",
@@ -193,7 +199,7 @@ export default function Home() {
             <ul className="news-list">
               <li>
                 <time dateTime="2026-12">Dec 2026</time>
-                <p><a href="#groundingvln">GroundingVLN</a> has been accepted to <strong>ICLR 2027</strong>.</p>
+                <p><a href={groundingVlnUrl} target="_blank" rel="noreferrer">GroundingVLN</a> has been accepted to <strong>ICLR 2027</strong>.</p>
               </li>
             </ul>
           </section>
